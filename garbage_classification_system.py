@@ -32,6 +32,7 @@ MODELS_DIR = BASE_DIR / "models"
 REPORTS_DIR = BASE_DIR / "reports"
 RUNS_DIR = BASE_DIR / "runs"
 os.environ.setdefault("YOLO_CONFIG_DIR", str(BASE_DIR / ".ultralytics"))
+os.environ.setdefault("MPLCONFIGDIR", str(BASE_DIR / ".matplotlib"))
 
 TRASHNET_CLASSES = [
     "cardboard",
