@@ -1,13 +1,10 @@
-
 streamlit
-numpy
-pandas
-Pillow
-opencv-python-headless
 ultralytics
 torch
 torchvision
 tensorflow
-reportlab
+pillow
+numpy
+pandas
 matplotlib
-scikit-learn
+opencv-python-headless
