@@ -38,6 +38,11 @@ An end-to-end **Computer Vision & Deep Learning application** for classifying is
 Waste_Analysis_Computer_Vision-main/
 ├── README.md
 ├── .gitignore
+├── streamlit_app.py                                     # Root entrypoint for Streamlit Community Cloud
+├── requirements.txt                                     # Root Python dependencies for deployment
+├── packages.txt                                         # Linux system libraries (libgl1, libglib2.0-0) for OpenCV
+├── .streamlit/
+│   └── config.toml                                      # Streamlit server configuration
 ├── run_app.bat                                          # Windows one-click Streamlit launcher
 ├── garbage_classification_system.py                     # Local CLI for status, predict, training, and app launch
 ├── models/
@@ -75,7 +80,7 @@ source Waste_Analysis_Computer_Vision-main/venv/bin/activate
 ### 2. Install dependencies
 
 ```bash
-python -m pip install -r Waste_Analysis_Computer_Vision-main/requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 *(Note: CPU PyTorch wheels work out of the box when no NVIDIA GPU is present; `app.py` and `garbage_classification_system.py` automatically select CUDA if available or fall back to CPU.)*
@@ -89,10 +94,23 @@ python -m pip install -r Waste_Analysis_Computer_Vision-main/requirements.txt
 - **Windows quick launch:** Double-click `run_app.bat`
 - **Command line (Windows / Linux / macOS):**
   ```bash
-  python -m streamlit run Waste_Analysis_Computer_Vision-main/app.py
+  python -m streamlit run streamlit_app.py
   ```
 
 Then open **http://localhost:8501** in your browser.
+
+---
+
+## ☁️ Deploy on Streamlit Community Cloud
+
+1. Push this repository to your GitHub account (`https://github.com/jayantrao207-commits`).
+2. Sign in to **[share.streamlit.io](https://share.streamlit.io/)** with GitHub and click **Create app** (**Deploy a public app from GitHub**).
+3. Configure the deployment settings:
+   - **Repository:** `jayantrao207-commits/<your-repo-name>`
+   - **Branch:** `main`
+   - **Main file path:** `streamlit_app.py`
+   - **Advanced settings → Python version:** `3.12`
+4. Click **Deploy** — Streamlit Community Cloud will automatically read `packages.txt` (`libgl1`, `libglib2.0-0`), `requirements.txt`, and `.streamlit/config.toml`.
 
 ### Use the Local CLI (`garbage_classification_system.py`)
 
